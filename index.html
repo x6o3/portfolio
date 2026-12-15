@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>سالم غزواني | Salem Ghazwani</title>
+<meta name="claude:search" content="A dark, Arabic-first bilingual portfolio for a full-stack and AI automation developer. The hero shows a live chat from a job-matching bot, then a scroll story from café counter to code, project cards with small live interfaces, a services rail, skills, experience and a large signature, with a desktop-style menu bar and clock. Near-black with white type and a sky-blue accent, animated with GSAP. Also called a developer portfolio, personal site or online CV.">
+<meta name="description" content="سالم سلمان غزواني، مطور برمجيات متكامل ومطور حلول الذكاء الاصطناعي والأتمتة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--bg2:#0b0b0c;--card:#101012;--line:#1e1e21;--ink:#f2f2f0;--mute:#8d8d93;--acc:#4da3ff;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:70px}
+html[lang=en] body{font-size:16px;line-height:1.6}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.12}
+a{color:inherit}
+.band{padding-block:clamp(64px,9vw,130px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.eye{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.01em}
+em{font-style:normal;font-family:"Reem Kufi",sans-serif;font-weight:500;color:var(--acc)}
+html[lang=en] em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+[data-en]{display:none}html[lang=en] [data-en]{display:revert}html[lang=en] [data-ar]{display:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-weight:500;cursor:pointer;color:var(--ink);font-family:inherit;font-size:16px;transition:transform .25s var(--e),background .25s,border-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn.p{background:var(--acc);color:#050505;border-color:var(--acc)}.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--acc);color:#000;padding:8px 14px;border-radius:8px;z-index:30}.skip:focus{inset-inline-start:8px}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-ar>تخطَّ إلى المحتوى</span><span data-en>Skip to content</span></a>
+
+<style>
+.top{position:fixed;top:0;inset-inline:0;z-index:20;padding:14px max(5vw,16px);display:flex;align-items:center;gap:10px;background:linear-gradient(var(--bg) 45%,transparent)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto;font-weight:500}
+.mark i{width:36px;height:36px;border-radius:11px;background:var(--acc);color:#050505;display:grid;place-items:center;font:700 18px "Reem Kufi",sans-serif;font-style:normal;transition:transform .4s var(--e)}
+.mark:hover i{transform:rotate(-8deg) scale(1.06)}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font:500 14px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;transition:transform .25s var(--e),border-color .25s,color .25s}
+.ic:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}.ic:active{transform:scale(.94)}
+.ic svg{width:18px;height:18px;fill:currentColor}
+.prog{position:fixed;top:0;inset-inline:0;height:2px;background:var(--acc);transform-origin:right;transform:scaleX(0);z-index:25}
+html[dir=ltr] .prog{transform-origin:left}
+</style>
+<div class="prog" id="prog"></div>
+<header class="top">
+<a class="mark" href="#top"><i>س</i><span data-ar>سالم غزواني</span><span data-en>Salem Ghazwani</span></a>
+<button class="ic" id="lang" type="button" aria-label="Switch language">EN</button>
+<a class="ic" href="https://github.com/x6o3" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+<a class="ic" href="https://x.com/x6_o2" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2Zm-1.2 18h1.9L7 3.9H5Z"/></svg></a>
+</header>
+
+<style>
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:110px}
+.hero > .wrap{width:100%;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.who{color:var(--acc);font-weight:500;font-size:clamp(15px,1.3vw,17px);margin:0 0 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who b{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(77,163,255,0)}0%{box-shadow:0 0 0 0 rgba(77,163,255,.5)}}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.06em}
+.hero h1 .w > span{display:inline-block}
+.lead{color:var(--mute);font-size:clamp(17px,1.5vw,19px);max-width:34em;margin:24px 0 32px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 "IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:start}
+.stats span{color:var(--mute);font-size:13px}
+.glow{position:absolute;width:64vmax;height:64vmax;border-radius:50%;inset-inline-end:-18vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(77,163,255,.12),transparent);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 30% 45%,#000 5%,transparent 60%);opacity:.55;pointer-events:none}
+/* bot frame */
+.frame{background:#0e0e10;border:1px solid #232327;border-radius:22px;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(77,163,255,.04);overflow:hidden}
+.fbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #1d1d20;background:#121215}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;font:700 17px "Reem Kufi",sans-serif;flex:none}
+.fbar b{display:block;font-size:15px;font-weight:500}.fbar small{color:var(--acc);font-size:12.5px}
+.chat{height:380px;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;background:#1a1a1e}
+.msg.me{align-self:flex-end;background:#13283f;color:#dcecff}
+html[dir=rtl] .msg{align-self:flex-start}html[dir=rtl] .msg.me{align-self:flex-end}
+.job{background:#141417;border:1px solid #26262b;border-radius:14px;padding:12px 14px;font-size:14px}
+.job h4{margin:0 0 2px;font-size:15px}.job p{margin:0;color:var(--mute);font-size:13px}
+.meter{display:flex;align-items:center;gap:10px;margin-top:8px}.meter div{flex:1;height:6px;border-radius:9px;background:#26262b;overflow:hidden;direction:ltr}.meter i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.meter span{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
+.typing{display:flex;gap:4px;padding:12px 14px;background:#1a1a1e;border-radius:16px;align-self:flex-start;width:max-content}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.fin{display:flex;gap:8px;padding:12px;border-top:1px solid #1d1d20}
+.fin span{flex:1;height:40px;border-radius:12px;background:#17171a;color:#55555b;font-size:14px;display:flex;align-items:center;padding:0 14px}
+.fin b{width:40px;height:40px;border-radius:12px;background:var(--acc)}
+@media(max-width:900px){.hero > .wrap{grid-template-columns:1fr}.chat{height:320px}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band hero" id="top" data-enter>
+<div class="grid-bg"></div><div class="glow"></div>
+<div class="wrap">
+<div>
+<p class="who"><b></b><span data-ar>مطور برمجيات متكامل · ذكاء اصطناعي وأتمتة · تبوك · متاح للعمل</span><span data-en>Full-stack developer · AI &amp; automation · Tabuk · Open to work</span></p>
+<h1 id="h1"><span data-ar>أحوّل الأفكار إلى <em>منتجات رقمية ذكية</em></span><span data-en>I turn ideas into <em>intelligent</em> products</span></h1>
+<p class="lead"><span data-ar>من المواقع والأنظمة الإدارية إلى وكلاء ذكاء اصطناعي يبحثون ويقرّرون ويتابعون بدالك. هذا ظَفَر: ترسل له سيرتك الذاتية، ويحللها ويبحث ويقدّم لك على الوظائف المناسبة.</span><span data-en>From websites and business systems to AI agents that search, decide and follow up for you. This is ZAFAR: send it your CV and it analyses it, searches, and applies to the right jobs for you.</span></p>
+<div class="acts">
+<a class="btn p" href="#work"><span data-ar>شوف المشاريع</span><span data-en>See the projects</span> <span aria-hidden="true">↙</span></a>
+<a class="btn" href="mailto:s.0g@outlook.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9"><span data-ar>اطلب مشروع</span><span data-en>Start a project</span></a>
+<a class="btn" href="https://www.linkedin.com/in/salem-ghazwani"><span data-ar>للتوظيف: LinkedIn</span><span data-en>Hiring? LinkedIn</span></a>
+</div>
+<div class="stats">
+<div><b>+8</b><span data-ar>سنوات خبرة عملية</span><span data-en>Years working</span></div>
+<div><b class="cnt" data-n="10">+10</b><span data-ar>مشاريع تقنية</span><span data-en>Projects</span></div>
+<div><b>3.93<small style="font-size:.5em;color:var(--mute)">/5</small></b><span data-ar>معدل الدبلوم</span><span data-en>Diploma GPA</span></div>
+<div><b>2022</b><span data-ar>التخرج</span><span data-en>Graduated</span></div>
+</div>
+</div>
+<div class="frame" id="bot" aria-label="ZAFAR bot preview">
+<div class="fbar"><div class="av">ظ</div><div><b><span data-ar>ظَفَر</span><span data-en>ZAFAR</span></b><small><span data-ar>متصل · يحلل ويقدّم</span><span data-en>online · analyses &amp; applies</span></small></div></div>
+<div class="chat" id="chat" aria-live="off"></div>
+<div class="fin"><span><span data-ar>اكتب رسالة…</span><span data-en>Message…</span></span><b></b></div>
+</div>
+</div>
+</section>
+
+<main id="main">
+<style>
+#story{position:relative;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(100svh - 120px)}
+.say{font-size:clamp(26px,3.4vw,44px);line-height:1.4;font-weight:500;margin:0}
+.say .w{opacity:.16;transition:opacity .2s}
+.chaps{display:grid;gap:12px}
+.chap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);opacity:.35;transition:opacity .4s,border-color .4s,transform .4s var(--e)}
+.chap.on{opacity:1;border-color:#1d3a5c;transform:translateX(0)}
+.chap svg{width:56px;height:56px;padding:13px;border-radius:14px;background:#17171a;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chap b{display:block;font-size:18px}.chap span{color:var(--mute);font-size:14.5px}
+.chap time{font-size:13px;color:var(--acc);display:block}
+@media(max-width:860px){.st{grid-template-columns:1fr;min-height:0}.chap{opacity:1}.say .w{opacity:1}}
+</style>
+<section class="band" id="story"><div class="wrap st" id="stIn">
+<div>
+<div class="eye"><span data-ar>القصة</span><span data-en>The story</span></div>
+<p class="say" id="say"><span data-ar>بدأت فني برمجة أجهزة أشخّص الأعطال وأدرّب الفنيين الجدد. في ستاربكس درّبت الموظفين على التفاصيل. وفي ايكيا كنت أكتب الأسعار يدوياً، فبنيت تطبيق يسويها عني. واليوم أبني وكلاء ذكاء اصطناعي يشتغلون بدال الناس.</span><span data-en>I started as a hardware technician, fixing faults and training new technicians. At Starbucks I trained staff on the details. At IKEA I was writing prices by hand, so I built an app to do it. Today I build AI agents that do the work for people.</span></p>
+</div>
+<div class="chaps" id="chaps">
+<div class="chap"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM9 20h6M12 16v4M8 10h3M8 13h6"/></svg><div><time class="mono">2018 – 2023</time><b><span data-ar>البارقي للاتصالات</span><span data-en>Albarqi Telecom</span></b><span data-ar>فني برمجة أجهزة</span><span data-en>Hardware programming technician</span></div></div>
+<div class="chap"><svg viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2"/></svg><div><time class="mono">2023 – 2024</time><b>Starbucks</b><span data-ar>باريستا ومدرّب</span><span data-en>Barista &amp; trainer</span></div></div>
+<div class="chap"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v10H3zM9 19v-6h6v6"/></svg><div><time class="mono">2024 – Now</time><b>IKEA</b><span data-ar>IF&amp;B، وبنيت IFB Manager</span><span data-en>IF&amp;B, built IFB Manager</span></div></div>
+<div class="chap"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg><div><time class="mono">Now</time><b><span data-ar>مطور ذكاء اصطناعي وأتمتة</span><span data-en>AI &amp; automation developer</span></b><span data-ar>ظَفَر، CareerMatch AI، SEA PHY</span><span data-en>ZAFAR, CareerMatch AI, SEA PHY</span></div></div>
+</div>
+</div></section>
+
+<style>
+#work{border-top:1px solid var(--line)}
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px;display:flex;flex-direction:column;transition:transform .35s var(--e),border-color .35s}
+.card:hover{transform:translateY(-2px);border-color:#34343a}
+.stage{height:260px;border-radius:18px;position:relative;overflow:hidden;display:grid;place-items:center;padding:22px}
+.card:hover .stage > *{transform:scale(1.025)}
+.stage > *{transition:transform .6s var(--e)}
+.badge{position:absolute;top:14px;inset-inline-start:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:12.5px;padding:3px 10px;border-radius:99px;z-index:2}
+.cin{padding:18px 10px 8px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cin h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.cin h3 small{color:var(--mute);font-size:15px;font-weight:400}
+.cin p{margin:0;color:#b5b5ba;font-size:15.5px}
+.role{font-size:14px;color:var(--mute)}.role b{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);direction:ltr}
+.cact{margin-top:auto;padding-top:8px}
+.soon{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:14px}
+/* fragments */
+.ph{width:min(62%,230px);height:100%;max-height:300px;border-radius:26px;border:6px solid #26262b;background:#000;overflow:hidden;box-shadow:0 24px 50px -20px #000;align-self:start}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:object-position 6s ease-in-out}
+.card:hover .ph img{object-position:bottom}
+.bw{width:100%;border-radius:14px;overflow:hidden;border:1px solid #2a2a2e;background:#161618;box-shadow:0 24px 50px -20px #000;align-self:start}
+.bw .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#1b1b1e;direction:ltr}
+.bw .bar b{width:9px;height:9px;border-radius:50%;background:#3a3a3f}
+.bw .bar s{flex:1;margin-inline-start:10px;height:16px;border-radius:6px;background:#26262a;text-decoration:none;font:11px "IBM Plex Mono",monospace;color:#888;display:flex;align-items:center;padding:0 8px}
+.bw img{width:100%;height:240px;object-fit:cover;object-position:top;display:block;transition:object-position 5s ease-in-out}
+.card:hover .bw img{object-position:bottom}
+.stage{height:330px;align-items:start;padding-top:44px}
+.card.hero-card .stage{min-height:460px}
+.card.hero-card .ph{width:min(70%,290px);max-height:420px}
+
+.menu{width:min(100%,300px);background:#fbf7ef;color:#1d1a16;border-radius:14px;padding:14px;box-shadow:0 20px 40px -18px #000}
+.menu .tb{display:flex;gap:6px;margin-bottom:10px}.menu .tb span{font-size:12px;padding:3px 10px;border-radius:99px;background:#ece4d6}.menu .tb span:first-child{background:#1d4d49;color:#fff}
+.menu .it{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ddd3c2;font-size:14px}.menu .it:last-child{border:0}
+.menu .it b{font-weight:500}.menu .it em{color:#1d4d49;font-family:inherit;font-size:13px}
+.mini{width:min(100%,300px);display:grid;gap:8px}
+.mini .msg{font-size:13.5px}
+.flow{width:100%;height:100%;overflow:visible}
+.flow text{font:500 12px "IBM Plex Mono",monospace;fill:#d6d6da}
+.flow rect{fill:#17171b;stroke:#2c2c32}
+.flow path{stroke:#1b3350;stroke-width:2;fill:none}
+.flow circle{fill:var(--acc)}
+.phone{width:150px;height:230px;border-radius:26px;background:#0d0d10;border:6px solid #26262b;padding:14px 10px;display:grid;align-content:start;gap:7px}
+.phone b{font-size:12px;color:var(--mute);font-weight:500}
+.phone div{height:26px;border-radius:8px;background:#19191d;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:11px;color:#c8c8cc;direction:ltr}
+.phone div i{width:10px;height:10px;border-radius:3px;border:1.5px solid #555}
+.phone div.ok i{background:var(--acc);border-color:var(--acc)}
+.repos{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.repos > span:first-child{color:var(--mute);font-size:14px;margin-inline-end:6px}
+.repos a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:14px "IBM Plex Mono",monospace;direction:ltr;background:var(--bg2);transition:transform .25s var(--e),border-color .25s}
+.repos a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.repos a small{color:var(--mute)}
+.card.hero-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px;align-items:stretch}
+.card.hero-card .stage{height:auto;min-height:380px}
+.card.hero-card .cin{padding:26px 22px}
+.card.hero-card h3{font-size:clamp(30px,3.4vw,44px)}
+.card.hero-card .mini{width:min(100%,380px)}
+.card.hero-card .mini .msg,.card.hero-card .job{font-size:15px}
+.flag{align-self:flex-start;font-size:13px;padding:3px 12px;border-radius:99px;background:var(--acc);color:#050505;font-weight:500}
+@media(max-width:860px){.pj{grid-template-columns:1fr}.card.hero-card{grid-template-columns:1fr}.card.hero-card .stage{min-height:300px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+<div class="eye"><span data-ar>المشاريع</span><span data-en>Projects</span></div>
+<h2 class="h2"><span data-ar>من منيو المقهى إلى <em>وكيل التوظيف</em></span><span data-en>From a café menu to a <em>career agent</em></span></h2>
+<div class="pj" id="proj"></div>
+<div class="repos"><span><span data-ar>مستودعات أخرى:</span><span data-en>More repos:</span></span><span id="repos" style="display:contents"></span></div>
+</div></section>
+
+<style>
+.tick{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;direction:ltr;position:relative}
+.tick .tr{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite;font:500 clamp(24px,3.4vw,38px)/1 "Reem Kufi",sans-serif;white-space:nowrap}
+.tick.paused .tr{animation-play-state:paused}
+.tick span{display:inline-flex;align-items:center;gap:48px}
+.tick span::after{content:"✦";color:var(--acc);font-size:.6em}
+.tick button{position:absolute;inset-inline-end:max(5vw,16px);top:50%;transform:translateY(-50%);z-index:2}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" id="tick"><div class="tr" id="tk" aria-hidden="true"></div><button class="ic" id="tp" type="button" aria-label="Pause">❚❚</button></div>
+
+<style>
+#services{background:var(--bg2)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:8px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 0 18px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.svc{flex:0 0 min(78%,290px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:230px;transition:transform .35s var(--e),border-color .35s}
+.svc:hover{transform:translateY(-2px);border-color:#1d3a5c}
+.svc .n{font:500 13px "IBM Plex Mono",monospace;color:var(--mute);direction:ltr;text-align:start}
+.svc svg{width:42px;height:42px;stroke:var(--acc);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--e)}
+.svc:hover svg{transform:translateY(-3px) rotate(-6deg)}
+.svc h3{font-size:20px;margin-top:auto}
+</style>
+<section class="band" id="services"><div class="wrap">
+<div class="shead">
+<div><div class="eye"><span data-ar>الخدمات</span><span data-en>Services</span></div>
+<h2 class="h2"><span data-ar>عشر أشياء <em>أبنيها</em> لك</span><span data-en>Ten things I <em>build</em></span></h2></div>
+<div class="nav"><button class="ic" id="prev" type="button" aria-label="Previous">→</button><button class="ic" id="next" type="button" aria-label="Next">←</button></div>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Services"></div>
+</div></section>
+
+<style>
+#skills{border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.sg{border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card)}
+.sg h3{font-size:18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.sg h3 small{color:var(--acc);font:500 13px "IBM Plex Mono",monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;font-size:13.5px;padding:4px 11px;border-radius:99px;background:#18181b;direction:ltr;transition:background .2s,color .2s}
+.chips i:hover{background:var(--acc);color:#050505}
+.soft{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.soft i{font-style:normal;font-size:14.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:#c9c9ce}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<div class="eye"><span data-ar>المهارات</span><span data-en>Skills</span></div>
+<h2 class="h2"><span data-ar>الأدوات اللي <em>أشتغل فيها</em></span><span data-en>The tools I <em>work with</em></span></h2>
+<div class="sk" id="sk"></div>
+<div class="soft" id="soft"></div>
+</div></section>
+
+<style>
+#path{border-top:1px solid var(--line)}
+.jr{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.jr li{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.jr time{color:var(--mute);font-size:13.5px}
+.jr b{font-size:18px}
+.jr .co{color:var(--acc);font-size:15px}
+.jr p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.now{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--acc);color:#050505;margin-inline-start:6px;vertical-align:middle}
+@media(max-width:1000px){.jr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.jr{grid-template-columns:1fr}}
+</style>
+<section class="band" id="path"><div class="wrap">
+<div class="eye"><span data-ar>الخبرة والتعليم</span><span data-en>Experience &amp; education</span></div>
+<h2 class="h2"><span data-ar>المسار <em>بالترتيب</em></span><span data-en>The path, <em>in order</em></span></h2>
+<ol class="jr" id="jr"></ol>
+</div></section>
+
+<style>
+.close{border-top:1px solid var(--line);text-align:center;overflow:hidden}
+.sig{font:700 clamp(90px,22vw,300px)/.9 "Reem Kufi",sans-serif;color:var(--ink);margin:0;letter-spacing:-.02em}
+.sig span{display:inline-block}
+.close p{color:var(--mute);margin:24px auto 30px;max-width:30em;font-size:18px}
+</style>
+<section class="band close" id="contact"><div class="wrap">
+<p class="sig" id="sig" aria-label="سالم"><span>س</span><span>ا</span><span>ل</span><span>م</span></p>
+<p><span data-ar>من تبوك، ومتاح للعمل حضورياً أو هجين أو عن بُعد. عندك فكرة تحتاج موقع أو نظام أو وكيل ذكي؟ خلنا نبنيها.</span><span data-en>Based in Tabuk, open to on-site, hybrid or remote work. Got an idea that needs a site, a system or an AI agent? Let's build it.</span></p>
+<div class="acts" style="justify-content:center"><a class="btn p" href="https://www.linkedin.com/in/salem-ghazwani">LinkedIn ↗</a><a class="btn" href="https://github.com/x6o3">GitHub ↗</a><a class="btn" href="https://x.com/x6_o2">X ↗</a></div>
+<p class="mono" style="margin:22px auto 0;font-size:17px"><a href="mailto:s.0g@outlook.com" style="color:var(--acc)">s.0g@outlook.com</a> <button class="ic" id="cp" type="button" aria-label="Copy email" style="display:inline-grid;vertical-align:middle;width:auto;padding:0 14px;border-radius:99px;font-size:13px">Copy</button></p>
+</div></section>
+</main>
+
+<style>
+footer{padding:34px max(5vw,16px);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer .mark{color:var(--ink)}
+.os{position:fixed;bottom:12px;inset-inline:0;margin-inline:auto;width:min(680px,calc(100% - 24px));z-index:20;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:rgba(22,22,24,.78);backdrop-filter:blur(14px);border:1px solid #26262a;font-size:14px;box-shadow:0 16px 40px -12px #000}
+.os .dots{display:flex;gap:6px;direction:ltr;margin-inline-end:8px}.os .dots b{width:11px;height:11px;border-radius:50%}
+.os button{background:none;border:0;color:#cfcfd4;font:inherit;padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.os button:hover{background:#2a2a2e}
+.os .clk{margin-inline-start:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.os .menu2{position:absolute;bottom:52px;background:#161618;border:1px solid #2a2a2e;border-radius:12px;padding:6px;min-width:180px;display:none}
+.os .menu2.on{display:grid}
+.os .menu2 a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}.os .menu2 a:hover{background:var(--acc);color:#050505}
+@media(max-width:520px){.os .opt{display:none}}
+</style>
+<footer>
+<a class="mark" href="#top"><i>س</i><span>© <span id="yr">2026</span> <span data-ar>سالم سلمان غزواني</span><span data-en>Salem Salman Ghazwani</span></span></a>
+<a href="https://www.linkedin.com/in/salem-ghazwani" style="margin-inline-start:auto;color:var(--mute)">LinkedIn</a><a href="https://github.com/x6o3" style="color:var(--mute)">GitHub</a><a href="https://x.com/x6_o2" style="color:var(--mute)">X</a><a href="mailto:s.0g@outlook.com" style="color:var(--mute)">s.0g@outlook.com</a>
+</footer>
+<nav class="os" aria-label="Quick menu">
+<div class="dots"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
+<button type="button" data-m="m1"><span data-ar>ملف</span><span data-en>File</span></button>
+<button type="button" data-m="m2"><span data-ar>عرض</span><span data-en>View</span></button>
+<button type="button" class="opt" data-m="m3"><span data-ar>نافذة</span><span data-en>Window</span></button>
+<span class="clk mono" id="clk">--:--</span>
+<div class="menu2" id="m1"><a href="#story"><span data-ar>القصة</span><span data-en>Story</span></a><a href="#work"><span data-ar>المشاريع</span><span data-en>Projects</span></a><a href="#services"><span data-ar>الخدمات</span><span data-en>Services</span></a></div>
+<div class="menu2" id="m2"><a href="#skills"><span data-ar>المهارات</span><span data-en>Skills</span></a><a href="#path"><span data-ar>الخبرة</span><span data-en>Experience</span></a><a href="#top"><span data-ar>للأعلى</span><span data-en>Back to top</span></a></div>
+<div class="menu2" id="m3"><a href="mailto:s.0g@outlook.com"><span data-ar>البريد</span><span data-en>Email</span></a><a href="https://x.com/x6_o2">X</a><a href="https://www.linkedin.com/in/salem-ghazwani">LinkedIn</a><a href="https://github.com/x6o3">GitHub</a><a href="https://seaphy.art/ar">SEA PHY</a></div>
+</nav>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const b=x=>Array.isArray(x)?`<span data-ar>${esc(x[0])}</span><span data-en>${esc(x[1])}</span>`:esc(x);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* projects with live fragments */
+const ph=(src,alt)=>`<div class="ph"><img src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async"></div>`;
+const frag={
+sea:`<div class="bw"><div class="bar"><b></b><b></b><b></b><s>seaphy.art</s></div><img src="shots/seaphy.jpg" alt="SEA PHY menu page" loading="lazy" decoding="async"></div>`,
+zaf:ph('shots/zafar.jpg','ZAFAR Telegram bot showing search status'),
+cm:ph('shots/careermatch.jpg','CareerMatch AI bot sending matched jobs'),
+ifb:ph('shots/ifb.jpg','IFB Manager print labels screen')
+};
+const P=[
+{f:'zaf',hero:1,bg:'radial-gradient(circle at 30% 20%,#4da3ff22,transparent 60%),#0a1220',st:['منتج','Product'],n:['ظَفَر','ZAFAR'],t:['وكيلك الذكي للتوظيف','AI career agent'],d:['ترسل له سيرتك الذاتية، فيحللها ويبحث عن الوظائف ويقيّم توافقها معك، ثم يقدّم لك على المناسبة ويتابعها. مع حسابات واشتراكات.','Send it your CV: it analyses it, searches for jobs, scores each match, then applies to the right ones and follows up. With accounts and subscriptions.'],r:['فكرة المنتج، تحليل السيرة والمطابقة، التقديم الآلي، تجربة المستخدم','Product, CV analysis & matching, auto-apply, UX'],g:['LLMs','CV Parsing','Telegram Bots','Browser Automation','Subscriptions']},
+{f:'sea',bg:'radial-gradient(circle at 70% 20%,#2a6b6355,transparent 60%),#0c1c1b',st:['موقع منشور','Live'],n:'SEA PHY',t:['منصة رقمية لمقهى','Café platform'],d:['موقع متكامل لمقهى فيه منيو رقمي ونظام حجوزات ولوحة تحكم للمنتجات والتصنيفات والمحتوى.','A complete café site with a digital menu, reservations and an admin panel for products, categories and content.'],r:['تطوير متكامل، الواجهات، لوحة التحكم، النشر','Full-stack, UI, admin, deployment'],g:['Responsive','RTL/LTR','i18n','Auth','Hostinger'],u:'https://seaphy.art/ar',ul:['زيارة الموقع','Visit site']},
+{f:'cm',bg:'radial-gradient(circle at 50% 0%,#5ea4e622,transparent 60%),#0b1118',st:['أتمتة','Automation'],n:'CareerMatch AI',t:['منصة مطابقة وظائف','Job matching'],d:['يجمع الوظائف ويطابقها مع المستخدمين ويرسل التنبيهات، ويدير المستخدمين والصلاحيات عبر بوتات تيليجرام.','Collects and matches jobs, sends alerts, and manages users and permissions through Telegram bots.'],r:['الأتمتة، قواعد البيانات، البوتات، الاستضافة','Automation, databases, bots, hosting'],g:['n8n','FastAPI','PostgreSQL','Supabase','OCR']},
+{f:'ifb',bg:'radial-gradient(circle at 50% 100%,#f5d54722,transparent 60%),#0d0f16',st:['تطبيق iOS','iOS app'],n:'IFB Manager',t:['بطاقات الأسعار والعروض','Price tags & offers'],d:['بدأ من مشكلة في دوامي: كتابة الأسعار وتجهيز العروض يدوياً، وإعادة إدخال البيانات كل مرة أطبع بطاقة سعر. التطبيق يسويها عني.','Born from a daily chore at work: writing prices and preparing offers by hand, re-entering data for every price tag. The app does it for me.'],r:['مطوّر التطبيق','App developer'],g:['Swift','Xcode'],u:'https://github.com/x6o3/IFB-Manager',ul:['المستودع','Repository']}
+];
+document.getElementById('proj').innerHTML=P.map(p=>`<article class="card${p.hero?' hero-card':''}"><div class="stage" style="background:${p.bg}"><span class="badge">${b(p.st)}</span>${frag[p.f]}</div><div class="cin">${p.hero?`<span class="flag">${b(['المشروع الأبرز','Featured project'])}</span>`:''}<h3>${b(p.n)} <small>${b(p.t)}</small></h3><p>${b(p.d)}</p><div class="role"><b>${b(['دوري:','Role:'])}</b> ${b(p.r)}</div><div class="tags">${p.g.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="cact">${p.u?`<a class="btn" href="${esc(p.u)}">${b(p.ul)} ↗</a>`:`<span class="soon">${b(['الرابط قريباً','Link coming soon'])}</span>`}</div></div></article>`).join('');
+document.getElementById('repos').innerHTML=[['aegis-trading-ai','Python'],['dqfa-bridge','Python'],['Ikea-boot-','Python']].map(([n,l])=>`<a href="https://github.com/x6o3">${esc(n)} <small>${esc(l)}</small></a>`).join('');
+
+/* services */
+const ico={web:'<path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/>',dash:'<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>',ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z"/>',auto:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/>',bot:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/>',api:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',db:'<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',gpu:'<path d="M3 7h18v10H3zM7 17v3M17 17v3M8 11h3v2H8zM14 11h3v2h-3z"/>',mo:'<path d="M5 4l14 8-14 8z"/>',srv:'<path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/>'};
+const S=[['web','تطوير وتصميم المواقع','Web design & development'],['dash','الأنظمة ولوحات التحكم','Systems & dashboards'],['ai','وكلاء الذكاء الاصطناعي','AI agents'],['auto','أتمتة العمليات','Process automation'],['bot','بوتات تيليجرام','Telegram bots'],['api','تطوير وربط API','API development'],['db','تصميم قواعد البيانات','Database design'],['gpu','استضافة نماذج الذكاء الاصطناعي','AI model hosting'],['mo','موشن جرافيك برمجي','Programmatic motion'],['srv','النشر وإدارة الخوادم','Deployment & servers']];
+document.getElementById('rail').innerHTML=S.map((s,i)=>`<article class="svc"><span class="n">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ico[s[0]]}</svg><h3>${b([s[1],s[2]])}</h3></article>`).join('');
+
+/* skills */
+const K=[{n:['الواجهات','Frontend'],l:['HTML','CSS','JavaScript','React','GSAP','Remotion','RTL/LTR','i18n','UI/UX']},{n:['الخوادم','Backend'],l:['Python','Node.js','FastAPI','REST','PostgreSQL','SQLite','Supabase','SQLAlchemy','Swift','Java','C++']},{n:['ذكاء اصطناعي وأتمتة','AI & automation'],l:['AI Agents','LLMs','OpenAI API','Ollama','llama.cpp','MCP','n8n','Playwright','Telegram Bots']},{n:['الأدوات والبنية','Tools & DevOps'],l:['Git','Docker','Linux','SSH','FFmpeg','CUDA','Xcode','Claude Code','Codex']}];
+document.getElementById('sk').innerHTML=K.map(k=>`<div class="sg"><h3>${b(k.n)}<small>${k.l.length}</small></h3><div class="chips">${k.l.map(x=>`<i>${esc(x)}</i>`).join('')}</div></div>`).join('');
+document.getElementById('soft').innerHTML=[['حل المشكلات التقنية','Problem solving'],['التفكير التحليلي','Analytical thinking'],['تصميم الأنظمة','System design'],['إدارة المشاريع التقنية','Project management'],['تحسين العمليات','Process improvement'],['تدريب الموظفين','Staff training'],['العمل الجماعي','Teamwork'],['التواصل','Communication'],['خدمة العملاء','Customer service']].map(s=>`<i>${b(s)}</i>`).join('');
+
+/* path */
+const J=[
+{d:['ديسمبر 2024 – الآن','Dec 2024 – Now'],now:1,co:'IKEA Alsulaiman',r:['IF&B وكاشير','IF&B & Cashier'],p:['أنظمة نقاط البيع والعمليات اليومية، وبنيت IFB Manager لأتمتة بطاقات الأسعار والعروض.','POS and daily operations; built IFB Manager to automate price tags and offers.']},
+{d:['يناير 2023 – ديسمبر 2024','Jan 2023 – Dec 2024'],co:'Starbucks',r:['باريستا ومدرّب','Barista & Retail Trainer'],p:['تدريب الموظفين الجدد على العمليات ومعايير الخدمة، والتنسيق مع الفريق وقت الذروة.','Trained new team members on operations and service standards; coordinated the team at peak hours.']},
+{d:['مايو 2018 – ديسمبر 2023','May 2018 – Dec 2023'],co:['البارقي للاتصالات','Albarqi Telecom'],r:['فني برمجة أجهزة','Hardware programming technician'],p:['برمجة الأجهزة وتشخيص الأعطال وإصلاحها، والإشراف على الصيانة وتدريب الفنيين الجدد.','Programmed devices, diagnosed and fixed faults, supervised maintenance and trained new technicians.']},
+{d:['2022','2022'],co:['الكلية التقنية · TVTC','Technical College · TVTC'],r:['دبلوم برمجة الحاسب','Diploma, Computer Programming'],p:['معدل 3.93 من 5. وحاصل على شهادة Artificial Intelligence Fundamentals من IBM.','GPA 3.93/5.00. Also holds IBM Artificial Intelligence Fundamentals.']}
+];
+document.getElementById('jr').innerHTML=J.map(j=>`<li><time>${j.d[0]?b(j.d):'&nbsp;'}</time><b>${b(j.r)}${j.now?`<span class="now">${b(['حالياً','Now'])}</span>`:''}</b><span class="co">${b(j.co)}</span><p>${b(j.p)}</p></li>`).join('');
+
+/* ticker */
+const words=['Python','FastAPI','React','Swift','n8n','Supabase','PostgreSQL','Docker','Ollama','MCP','Playwright','GSAP','Telegram Bots','LLMs'];
+const half=`<span>${words.map(esc).join('</span><span>')}</span>`;document.getElementById('tk').innerHTML=half+half;
+const tick=document.getElementById('tick'),tp=document.getElementById('tp');
+tp.onclick=()=>{const p=tick.classList.toggle('paused');tp.textContent=p?'▶':'❚❚';tp.setAttribute('aria-label',p?'Play':'Pause')};
+
+/* split words for hero + story */
+const splitWords=el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement('span');s.className='w';const i=document.createElement('span');i.textContent=t;s.appendChild(i);f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)};
+document.querySelectorAll('#h1 > span').forEach(splitWords);
+document.querySelectorAll('#say > span').forEach(splitWords);
+
+/* language */
+const h=document.documentElement,lb=document.getElementById('lang');
+const set=l=>{h.lang=l;h.dir=l==='ar'?'rtl':'ltr';lb.textContent=l==='ar'?'EN':'ع';document.getElementById('prev').textContent=l==='ar'?'→':'←';document.getElementById('next').textContent=l==='ar'?'←':'→';document.title=l==='ar'?'سالم غزواني | مطور برمجيات':'Salem Ghazwani | Developer';try{localStorage.setItem('lang',l)}catch(e){}window.dispatchEvent(new Event('langchange'))};
+let s='ar';try{s=localStorage.getItem('lang')||'ar'}catch(e){}set(s);
+lb.onclick=()=>set(h.lang==='ar'?'en':'ar');
+
+/* rail */
+const rail=document.getElementById('rail'),step=()=>rail.querySelector('.svc').offsetWidth+16;
+const go=d=>{const rtl=getComputedStyle(rail).direction==='rtl';rail.scrollBy({left:(rtl?-d:d)*step(),behavior:'smooth'})};
+document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const rtl=getComputedStyle(rail).direction==='rtl';go((e.key==='ArrowLeft')===rtl?1:-1)}});
+
+/* bot chat loop */
+const chat=document.getElementById('chat');
+const script=[
+{me:1,file:1,t:['Salem_Ghazwani_CV.pdf','Salem_Ghazwani_CV.pdf']},
+{t:['استلمت سيرتك. أحللها الحين…','Got your CV. Analysing it now…']},
+{t:['المهارات: Python · SQL · أتمتة · بوتات.','Skills: Python · SQL · automation · bots.']},
+{t:['جمعت 938 وظيفة، وطابقت 233 مع مسماك ومدينتك. أقيّمها الحين بالذكاء الاصطناعي…','Collected 938 jobs, 233 match your title and city. Scoring them with AI now…']},
+{job:1,t:['مطوّر Python','Python developer'],s:['عن بُعد · دوام كامل','Remote · Full-time'],m:92},
+{job:1,t:['مهندس أتمتة','Automation engineer'],s:['هجين','Hybrid'],m:87},
+{t:['قدّمت على الوظيفتين ✓ وبتابع الردود وأبلغك.','Applied to both ✓ I will track replies and let you know.']}
+];
+const node=m=>{const d=document.createElement('div');if(m.file){d.className='msg me';d.innerHTML='<span class="mono" style="display:inline-flex;gap:8px;align-items:center"><b style="background:#4da3ff;color:#050505;border-radius:5px;padding:0 6px;font-size:11px">PDF</b> '+esc(m.t[0])+'</span>';return d}if(m.job){d.className='job';d.innerHTML=`<h4>${b(m.t)}</h4><p>${b(m.s)}</p><div class="meter"><div><i style="width:${m.m}%"></i></div><span>${m.m}%</span></div>`}else{d.className='msg'+(m.me?' me':'');d.innerHTML=b(m.t)}return d};
+let k=0,timer;
+const add=el=>{chat.appendChild(el);while(chat.children.length>6)chat.firstElementChild.remove();if(window.gsap&&!reduce)gsap.from(el,{y:16,opacity:0,duration:.45,ease:'power3.out'});const mi=el.querySelector('.meter i');if(mi&&window.gsap&&!reduce)gsap.from(mi,{width:0,duration:1,ease:'power2.out',delay:.2})};
+const stepChat=()=>{const m=script[k%script.length];if(k%script.length===0&&k)chat.innerHTML='';
+if(!m.me&&!reduce){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);timer=setTimeout(()=>{ty.remove();add(node(m));k++;timer=setTimeout(stepChat,1800)},900)}else{add(node(m));k++;timer=setTimeout(stepChat,1600)}};
+if(reduce){script.slice(0,4).forEach(m=>chat.appendChild(node(m)))}else{timer=setTimeout(stepChat,1200)}
+document.addEventListener('visibilitychange',()=>{if(reduce)return;clearTimeout(timer);if(!document.hidden)timer=setTimeout(stepChat,800)});
+
+/* copy email */
+const cp=document.getElementById('cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText('s.0g@outlook.com');cp.textContent='✓'}catch(e){cp.textContent='s.0g@outlook.com'}setTimeout(()=>cp.textContent='Copy',1800)};
+/* os bar */
+const clk=document.getElementById('clk'),tc=()=>{const d=new Date();clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};tc();setInterval(tc,15000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.os button').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const m=document.getElementById(btn.dataset.m),on=m.classList.contains('on');document.querySelectorAll('.os .menu2').forEach(x=>x.classList.remove('on'));if(!on){m.classList.add('on');const r=btn.getBoundingClientRect(),p=btn.parentElement.getBoundingClientRect();m.style.insetInlineStart='auto';m.style.left=(r.left-p.left)+'px'}});
+document.addEventListener('click',()=>document.querySelectorAll('.os .menu2').forEach(x=>x.classList.remove('on')));
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+if(window.gsap){
+gsap.registerPlugin(ScrollTrigger);
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{
+/* hero entrance, once */
+const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+tl.from('.top > *',{y:-20,opacity:0,duration:.8,stagger:.06})
+.from('.who',{y:16,opacity:0,duration:.7},'-=.6')
+.from('#h1 .w > span',{yPercent:110,duration:1.1,stagger:.06},'-=.5')
+.from('.lead',{y:18,opacity:0,duration:.8},'-=.8')
+.from('.acts .btn',{y:16,opacity:0,duration:.7,stagger:.08},'-=.7')
+.from('.stats div',{y:18,opacity:0,duration:.7,stagger:.06},'-=.6')
+.from('#bot',{y:40,opacity:0,scale:.96,duration:1.2},'-=1.1')
+.from('.os',{y:80,opacity:0,duration:1},'-=.9');
+gsap.to('.glow',{xPercent:-18,yPercent:14,duration:10,yoyo:true,repeat:-1,ease:'sine.inOut'});
+const c=document.querySelector('.cnt');if(c){const o={v:0};tl.to(o,{v:10,duration:1.4,ease:'power2.out',onUpdate:()=>c.textContent='+'+Math.round(o.v)},'-=1')}
+/* signature close: letters rise when reached (one moment, in its own section) */
+gsap.from('#sig span',{yPercent:100,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'#contact',start:'top 70%',once:true}});
+});
+/* the story moment: pinned word highlight, wide screens only */
+mm.add('(prefers-reduced-motion: no-preference) and (min-width: 861px)',()=>{
+let st;
+const build=()=>{st&&st.kill();
+const ws=[...document.querySelectorAll('#say > span:not([style*="none"]) .w')].filter(w=>w.offsetParent);
+const ch=[...document.querySelectorAll('.chap')];
+gsap.set(ws,{opacity:.16});
+st=ScrollTrigger.create({trigger:'#story',start:'top top',end:'+=140%',pin:true,scrub:.4,onUpdate:self=>{const p=self.progress;const n=Math.round(p*ws.length*1.1);ws.forEach((w,i)=>w.style.opacity=i<n?1:.16);ch.forEach((c,i)=>c.classList.toggle('on',p>=i/ch.length-0.02))}});
+};
+build();
+const re=()=>{build();ScrollTrigger.refresh()};addEventListener('langchange',re);
+return ()=>{st&&st.kill();removeEventListener('langchange',re)};
+});
+}else{document.querySelectorAll('.chap').forEach(c=>c.classList.add('on'));document.querySelectorAll('#say .w').forEach(w=>w.style.opacity=1)}
+}
+</script>
+</body>
+</html>
